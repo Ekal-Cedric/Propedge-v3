@@ -1,0 +1,1016 @@
+{
+  "_meta": {
+    "file_type": "UI Design Specification (JFX)",
+    "version": "1.0.0",
+    "feature": "Firm Guardian",
+    "app": "Risk Guardian",
+    "canvas_size": { "width": 390, "height": "scroll" },
+    "platform": "iOS / Android Mobile",
+    "created_for": "Google Stitch / Figma / Design Handoff",
+    "last_updated": "2025"
+  },
+
+  "design_tokens": {
+    "colors": {
+      "background": {
+        "app_gradient_start": "#0A150C",
+        "app_gradient_end": "#0D1210",
+        "card_glass": "rgba(255,255,255,0.055)",
+        "card_glass_hover": "rgba(255,255,255,0.085)",
+        "inner_section_green": "rgba(0,232,122,0.05)",
+        "inner_section_amber": "rgba(245,165,36,0.05)",
+        "inner_section_red": "rgba(255,71,87,0.05)"
+      },
+      "accent": {
+        "primary_mint": "#00E87A",
+        "primary_mint_dim": "rgba(0,232,122,0.15)",
+        "primary_mint_border": "rgba(0,232,122,0.30)",
+        "primary_mint_glow": "rgba(0,232,122,0.35)",
+        "secondary_amber": "#F5A524",
+        "secondary_amber_dim": "rgba(245,165,36,0.15)",
+        "secondary_amber_border": "rgba(245,165,36,0.35)",
+        "danger_red": "#FF4757",
+        "danger_red_dim": "rgba(255,71,87,0.12)",
+        "danger_red_border": "rgba(255,71,87,0.30)"
+      },
+      "text": {
+        "primary": "#FFFFFF",
+        "secondary": "rgba(255,255,255,0.58)",
+        "muted": "rgba(255,255,255,0.32)",
+        "label_caps": "rgba(255,255,255,0.35)",
+        "on_green_button": "#000000"
+      },
+      "border": {
+        "card": "rgba(255,255,255,0.10)",
+        "divider": "rgba(255,255,255,0.06)",
+        "field": "rgba(255,255,255,0.12)",
+        "field_focused": "rgba(0,232,122,0.45)"
+      }
+    },
+
+    "typography": {
+      "fonts": {
+        "display": "Clash Display",
+        "body": "Satoshi",
+        "fallback_display": "Space Grotesk, Bebas Neue, sans-serif",
+        "fallback_body": "DM Sans, Plus Jakarta Sans, sans-serif"
+      },
+      "scale": {
+        "hero_title": { "family": "display", "size": 26, "weight": 700, "line_height": 1.2 },
+        "card_title": { "family": "display", "size": 16, "weight": 600 },
+        "big_number": { "family": "display", "size": 32, "weight": 700, "color": "accent.primary_mint" },
+        "metric_value": { "family": "display", "size": 24, "weight": 700, "color": "accent.primary_mint" },
+        "lot_size_ring": { "family": "display", "size": 32, "weight": 700 },
+        "nav_title": { "family": "display", "size": 17, "weight": 700, "letter_spacing": "2px" },
+        "body": { "family": "body", "size": 13, "weight": 400, "line_height": 1.55 },
+        "body_medium": { "family": "body", "size": 13, "weight": 500 },
+        "sub_label": { "family": "body", "size": 11, "weight": 400, "color": "text.secondary" },
+        "label_caps": { "family": "body", "size": 10, "weight": 700, "transform": "uppercase", "letter_spacing": "1.5px" },
+        "badge_text": { "family": "body", "size": 9, "weight": 700, "transform": "uppercase", "letter_spacing": "0.8px" },
+        "tiny": { "family": "body", "size": 9, "weight": 400 }
+      }
+    },
+
+    "spacing": {
+      "screen_horizontal": 18,
+      "card_padding": 20,
+      "card_gap": 14,
+      "inner_gap": 12,
+      "field_height": 48,
+      "button_height_primary": 56,
+      "button_height_secondary": 36,
+      "avatar_size": 36,
+      "bottom_safe_space": 80
+    },
+
+    "radii": {
+      "card": 22,
+      "card_inner": 12,
+      "pill": 100,
+      "button": 16,
+      "field": 12,
+      "badge": 100,
+      "icon_circle": 50
+    },
+
+    "elevation": {
+      "card": "0 8px 32px rgba(0,0,0,0.35)",
+      "button_glow": "0 0 24px rgba(0,232,122,0.35)",
+      "button_glow_dim": "0 0 12px rgba(0,232,122,0.20)",
+      "card_green_border_glow": "0 0 0 1px rgba(0,232,122,0.20)"
+    },
+
+    "blur": {
+      "card_backdrop": "20px",
+      "nav_backdrop": "12px"
+    }
+  },
+
+  "component_library": {
+    "GlassCard": {
+      "description": "Base card component used for all rule and plan cards",
+      "background": "rgba(255,255,255,0.055)",
+      "border": "1px solid rgba(255,255,255,0.10)",
+      "border_radius": 22,
+      "backdrop_filter": "blur(20px)",
+      "box_shadow": "0 8px 32px rgba(0,0,0,0.35)",
+      "padding": 20,
+      "margin_bottom": 14
+    },
+    "ValueBadge": {
+      "description": "Pill badge for displaying rule values (green variant)",
+      "variants": {
+        "green": {
+          "background": "rgba(0,232,122,0.15)",
+          "border": "1px solid rgba(0,232,122,0.35)",
+          "color": "#00E87A",
+          "padding": "4px 12px",
+          "border_radius": 100,
+          "font": "badge_text"
+        },
+        "amber": {
+          "background": "rgba(245,165,36,0.15)",
+          "border": "1px solid rgba(245,165,36,0.35)",
+          "color": "#F5A524"
+        },
+        "red": {
+          "background": "rgba(255,71,87,0.12)",
+          "border": "1px solid rgba(255,71,87,0.30)",
+          "color": "#FF4757"
+        },
+        "grey": {
+          "background": "rgba(255,255,255,0.08)",
+          "border": "1px solid rgba(255,255,255,0.15)",
+          "color": "rgba(255,255,255,0.45)"
+        }
+      }
+    },
+    "AlertButton": {
+      "description": "Bottom notification toggle on each card",
+      "style": "outlined pill, full-width",
+      "height": 36,
+      "border": "1px solid rgba(255,255,255,0.20)",
+      "border_radius": 100,
+      "background": "transparent",
+      "color": "rgba(255,255,255,0.7)",
+      "font": "sub_label",
+      "icon": "🔔",
+      "margin_top": 16,
+      "active_state": {
+        "background": "rgba(0,232,122,0.10)",
+        "border": "1px solid rgba(0,232,122,0.40)",
+        "color": "#00E87A",
+        "icon": "🔔",
+        "label": "Alert Enabled"
+      }
+    },
+    "CardHeader": {
+      "description": "Icon + title row at top of each card",
+      "layout": "horizontal space-between",
+      "left": {
+        "emoji_size": 20,
+        "title_font": "card_title",
+        "gap": 8
+      },
+      "right": {
+        "component": "ValueBadge",
+        "variant": "contextual"
+      }
+    },
+    "SectionLabel": {
+      "description": "Section divider label above groups of cards",
+      "font": "label_caps",
+      "color": "rgba(255,255,255,0.35)",
+      "margin_bottom": 10,
+      "margin_top": 24
+    },
+    "Divider": {
+      "height": 1,
+      "background": "rgba(255,255,255,0.06)",
+      "margin_vertical": 12
+    },
+    "ProhibitionRow": {
+      "description": "Single prohibited strategy row",
+      "height": 52,
+      "layout": "horizontal, align-center",
+      "icon_circle": {
+        "size": 36,
+        "background": "rgba(255,71,87,0.12)",
+        "border": "1px solid rgba(255,71,87,0.25)",
+        "border_radius": 50,
+        "icon_size": 16
+      },
+      "text_block": {
+        "title_font": "body_medium",
+        "subtitle_font": "tiny",
+        "subtitle_color": "text.secondary"
+      },
+      "right_badge": "ValueBadge.red",
+      "label": "BANNED"
+    },
+    "MetricMiniCard": {
+      "description": "Small 3-up metric card in risk plan section",
+      "background": "rgba(255,255,255,0.055)",
+      "border": "1px solid rgba(255,255,255,0.10)",
+      "border_radius": 18,
+      "padding": "14px 10px",
+      "align": "center",
+      "layout": "vertical",
+      "label_font": "label_caps",
+      "value_font": "metric_value",
+      "sub_font": "tiny",
+      "flex": 1
+    },
+    "ProgressRing": {
+      "description": "Circular progress ring for step targets",
+      "size": 56,
+      "track_color": "rgba(255,255,255,0.08)",
+      "track_width": 4,
+      "fill_color": "#00E87A",
+      "fill_width": 4,
+      "center_value_font": "metric_value",
+      "center_value_size": 16
+    }
+  },
+
+  "screens": {
+    "FirmGuardian_Main": {
+      "label": "Firm Guardian — Input Screen",
+      "scroll": "vertical",
+      "background": "linear-gradient(180deg, #0A150C 0%, #0D1210 100%) + noise texture 4% opacity",
+
+      "sections": [
+
+        {
+          "id": "navbar",
+          "type": "NavigationBar",
+          "height": 56,
+          "position": "fixed top",
+          "background": "rgba(10,21,12,0.85)",
+          "backdrop_filter": "blur(12px)",
+          "border_bottom": "1px solid rgba(255,255,255,0.07)",
+          "children": [
+            {
+              "id": "nav_avatar",
+              "type": "Avatar",
+              "size": 36,
+              "ring_color": "#00E87A",
+              "ring_width": 2,
+              "online_dot": { "size": 8, "color": "#00E87A", "position": "bottom-right" }
+            },
+            {
+              "id": "nav_title",
+              "type": "Text",
+              "value": "FIRM GUARDIAN",
+              "style": "nav_title",
+              "align": "center"
+            },
+            {
+              "id": "nav_menu",
+              "type": "IconButton",
+              "icon": "hamburger_3lines",
+              "icon_color": "#FFFFFF",
+              "notification_badge": { "color": "#FF4757", "size": 8 }
+            }
+          ]
+        },
+
+        {
+          "id": "hero_section",
+          "type": "HeroSection",
+          "padding_top": 72,
+          "padding_horizontal": 18,
+          "align": "center",
+          "children": [
+            {
+              "id": "hero_user_row",
+              "type": "Row",
+              "align": "center",
+              "gap": 8,
+              "children": [
+                { "type": "Avatar", "size": 28, "ring_color": "#00E87A" },
+                { "type": "Text", "value": "Hey, Alex 👋", "font": "body_medium", "color": "text.secondary" }
+              ]
+            },
+            {
+              "id": "hero_illustration",
+              "type": "Illustration",
+              "width": "100%",
+              "height": 200,
+              "description": "Vibrant cartoon trader character, confident pose, holding tablet with green chart. Floating elements: shield icon, % badge, calendar icon, sparkles. Same bold outline cartoon style as reference image. Warm colors on dark transparent background.",
+              "margin_top": 16
+            },
+            {
+              "id": "hero_headline",
+              "type": "Text",
+              "value": "Know Your Rules.\nTrade Safe.",
+              "style": "hero_title",
+              "align": "center",
+              "margin_top": 20
+            },
+            {
+              "id": "hero_sub",
+              "type": "Text",
+              "value": "Paste your firm's rules or fill the form. Get a personalized risk plan and breach alerts.",
+              "font": "body",
+              "color": "text.secondary",
+              "align": "center",
+              "margin_top": 8
+            },
+            {
+              "id": "feature_chips",
+              "type": "Row",
+              "gap": 8,
+              "justify": "center",
+              "margin_top": 16,
+              "children": [
+                { "type": "Chip", "icon": "🛡️", "label": "Breach Detection", "style": "glass_pill" },
+                { "type": "Chip", "icon": "📊", "label": "Risk Calculator", "style": "glass_pill" },
+                { "type": "Chip", "icon": "🔔", "label": "Smart Alerts", "style": "glass_pill" }
+              ],
+              "_chip_style": {
+                "height": 30,
+                "background": "rgba(255,255,255,0.07)",
+                "border": "1px solid rgba(255,255,255,0.12)",
+                "border_radius": 100,
+                "padding": "0 10px",
+                "font": "tiny",
+                "color": "text.secondary"
+              }
+            }
+          ]
+        },
+
+        {
+          "id": "input_toggle",
+          "type": "SegmentedToggle",
+          "margin": "24px 18px 0",
+          "height": 48,
+          "background": "rgba(255,255,255,0.06)",
+          "border": "1px solid rgba(255,255,255,0.12)",
+          "border_radius": 100,
+          "padding": 4,
+          "segments": [
+            {
+              "id": "tab_form",
+              "label": "📋  Fill Form",
+              "default_active": true,
+              "active_bg": "#00E87A",
+              "active_text": "#000000",
+              "active_weight": 700
+            },
+            {
+              "id": "tab_ai",
+              "label": "🤖  AI Analysis",
+              "active_bg": "#00E87A",
+              "active_text": "#000000"
+            }
+          ]
+        },
+
+        {
+          "id": "form_card",
+          "type": "GlassCard",
+          "visible_when": "tab_form.active",
+          "margin": "14px 18px 0",
+          "children": [
+            {
+              "type": "Text",
+              "value": "Account Details",
+              "font": "label_caps",
+              "color": "text.label_caps",
+              "margin_bottom": 16
+            },
+            {
+              "id": "field_account_size",
+              "type": "InputField",
+              "label": "Account Size ($)",
+              "prefix_icon": "💵",
+              "placeholder": "e.g. 100,000",
+              "input_type": "number"
+            },
+            { "type": "Divider" },
+            {
+              "id": "field_account_type",
+              "type": "SegmentedControl",
+              "label": "Account Type",
+              "options": ["1-Step", "2-Step", "3-Step", "Instant"],
+              "layout": "2x2_grid",
+              "active_bg": "#00E87A",
+              "active_text": "#000000"
+            },
+            { "type": "Divider" },
+            {
+              "id": "field_profit_target",
+              "type": "InputField",
+              "label": "Profit Target (%)",
+              "prefix_icon": "🎯",
+              "placeholder": "e.g. 10"
+            },
+            { "type": "Divider" },
+            {
+              "id": "field_daily_drawdown",
+              "type": "InputField",
+              "label": "Daily Drawdown Limit (%)",
+              "prefix_icon": "📉",
+              "placeholder": "e.g. 5"
+            },
+            { "type": "Divider" },
+            {
+              "id": "field_overall_drawdown",
+              "type": "InputField",
+              "label": "Overall Drawdown (%)",
+              "prefix_icon": "⚠️",
+              "placeholder": "e.g. 10"
+            },
+            { "type": "Divider" },
+            {
+              "id": "field_drawdown_type",
+              "type": "SegmentedControl",
+              "label": "Drawdown Type",
+              "options": ["🔒 Static", "🔄 Trailing"],
+              "layout": "2_col"
+            },
+            { "type": "Divider" },
+            {
+              "id": "field_stage",
+              "type": "SegmentedControl",
+              "label": "Account Stage",
+              "options": ["🧪 Challenge", "✅ Funded"],
+              "layout": "2_col"
+            },
+            { "type": "Divider" },
+            {
+              "id": "field_risk_per_trade",
+              "type": "InputField",
+              "label": "Risk Per Trade (%)",
+              "prefix_icon": "📊",
+              "placeholder": "e.g. 1"
+            }
+          ]
+        },
+
+        {
+          "id": "ai_card",
+          "type": "GlassCard",
+          "visible_when": "tab_ai.active",
+          "margin": "14px 18px 0",
+          "children": [
+            {
+              "type": "Text",
+              "value": "Paste Firm Rules",
+              "font": "label_caps",
+              "color": "text.label_caps",
+              "margin_bottom": 12
+            },
+            {
+              "id": "ai_textarea",
+              "type": "Textarea",
+              "min_height": 160,
+              "background": "rgba(255,255,255,0.05)",
+              "border_default": "1.5px solid rgba(255,255,255,0.10)",
+              "border_focused": "1.5px solid rgba(0,232,122,0.40)",
+              "border_radius": 16,
+              "padding": 16,
+              "font": "body",
+              "placeholder": "Paste your prop firm's trading rules here…\ne.g. 'Max daily drawdown is 5%, minimum 5 trading days, no martingale, no news trading within 2 min of release...'\nThe AI will extract all restrictions and build your plan.",
+              "placeholder_color": "rgba(255,255,255,0.25)"
+            },
+            {
+              "id": "ai_card_footer",
+              "type": "Row",
+              "justify": "space-between",
+              "margin_top": 10,
+              "children": [
+                { "type": "Text", "value": "0 / 3000", "font": "tiny", "color": "text.muted" },
+                {
+                  "type": "StatusPill",
+                  "icon": "green_dot",
+                  "label": "✨ AI Ready",
+                  "color": "#00E87A",
+                  "background": "rgba(0,232,122,0.10)",
+                  "border_radius": 100,
+                  "padding": "3px 10px",
+                  "font": "tiny"
+                }
+              ]
+            }
+          ]
+        },
+
+        {
+          "id": "analyse_button",
+          "type": "PrimaryButton",
+          "margin": "16px 18px 0",
+          "height": 56,
+          "border_radius": 16,
+          "background": "linear-gradient(135deg, #00E87A 0%, #00C96B 100%)",
+          "box_shadow": "0 0 24px rgba(0,232,122,0.35)",
+          "label": "Analyse My Account",
+          "font": "card_title",
+          "color": "#000000",
+          "icon_left": "⚡",
+          "icon_right": "→",
+          "press_state": {
+            "scale": 0.97,
+            "box_shadow": "0 0 12px rgba(0,232,122,0.20)"
+          },
+          "loading_state": {
+            "icon_right": "spinner",
+            "label": "Analysing Rules..."
+          }
+        }
+      ]
+    },
+
+    "FirmGuardian_Results": {
+      "label": "Firm Guardian — Results Screen (after analysis)",
+      "description": "Shown after user taps Analyse. All cards scroll vertically. Each card is a GlassCard unless noted.",
+      "scroll": "vertical",
+      "padding_horizontal": 18,
+      "padding_top": 72,
+
+      "sections": [
+
+        {
+          "id": "profit_targets_group",
+          "type": "Section",
+          "children": [
+            {
+              "type": "SectionLabel",
+              "value": "PROFIT TARGETS"
+            },
+            {
+              "id": "step_targets_row",
+              "type": "Row",
+              "gap": 10,
+              "children": [
+                {
+                  "id": "step1_card",
+                  "type": "MetricMiniCard",
+                  "badge": { "label": "STEP 1", "style": "ValueBadge.green" },
+                  "visual": "ProgressRing",
+                  "ring_value": "8%",
+                  "label": "Profit Target"
+                },
+                {
+                  "id": "step2_card",
+                  "type": "MetricMiniCard",
+                  "badge": { "label": "STEP 2", "style": "ValueBadge.green" },
+                  "visual": "ProgressRing",
+                  "ring_value": "5%",
+                  "label": "Profit Target"
+                },
+                {
+                  "id": "step3_card",
+                  "type": "MetricMiniCard",
+                  "badge": { "label": "STEP 3", "style": "ValueBadge.grey" },
+                  "visual": "ProgressRing",
+                  "ring_value": "—",
+                  "opacity": 0.35,
+                  "label": "Not Required"
+                }
+              ]
+            }
+          ]
+        },
+
+        {
+          "id": "drawdown_card",
+          "type": "GlassCard",
+          "left_accent_border": null,
+          "children": [
+            {
+              "type": "CardHeader",
+              "emoji": "🛡️",
+              "title": "Risk & Drawdown",
+              "right": { "type": "ValueBadge", "label": "CRITICAL", "style": "red" }
+            },
+            {
+              "id": "gauge_illustration",
+              "type": "Illustration",
+              "style": "half_circle_gauge",
+              "width": 120,
+              "height": 60,
+              "align": "right",
+              "description": "Speedometer gauge with green/amber/red zones. Needle pointing at 60% zone. Small tick marks and zone labels.",
+              "float": "right"
+            },
+            {
+              "type": "RuleRow",
+              "icon": "📉",
+              "label": "Daily Drawdown Limit",
+              "value_badge": { "label": "5%", "style": "green" },
+              "sub_text": "Breach triggers if daily losses exceed this threshold"
+            },
+            { "type": "Divider" },
+            {
+              "type": "RuleRow",
+              "icon": "⚠️",
+              "label": "Maximum Drawdown",
+              "value_badge": { "label": "10%", "style": "red" },
+              "sub_text": "Account failure if total equity hits this hard limit"
+            },
+            { "type": "Divider" },
+            {
+              "type": "RuleRow",
+              "icon": "📦",
+              "label": "Position Sizing",
+              "value_badge": { "label": "WARNING", "style": "amber" },
+              "sub_text": "Overleveraging risks hitting max drawdown fast"
+            },
+            { "type": "AlertButton", "label": "🔔 Enable Breach Alert" }
+          ]
+        },
+
+        {
+          "id": "trading_days_card",
+          "type": "GlassCard",
+          "children": [
+            {
+              "type": "CardHeader",
+              "emoji": "📅",
+              "title": "Min. Trading Days",
+              "right": { "type": "ValueBadge", "label": "5 DAYS", "style": "green" }
+            },
+            {
+              "id": "calendar_visual",
+              "type": "CalendarGrid",
+              "description": "5×2 grid of day circles, 28px each. Days completed: solid green fill with checkmark. Days remaining: outlined, faded. Day letters below: M T W T F S S.",
+              "completed_days": 3,
+              "total_days": 5,
+              "progress_bar": {
+                "label": "3 / 5 days completed",
+                "fill": "#00E87A",
+                "background": "rgba(255,255,255,0.08)",
+                "height": 4,
+                "border_radius": 100
+              }
+            },
+            {
+              "type": "Text",
+              "value": "You must place at least one trade on 5 separate calendar days. Failing to hit this by expiry = automatic breach.",
+              "font": "body",
+              "color": "text.secondary",
+              "margin_top": 12
+            },
+            { "type": "AlertButton", "label": "🔔 Enable Streak Reminder" }
+          ]
+        },
+
+        {
+          "id": "prohibitions_card",
+          "type": "GlassCard",
+          "children": [
+            {
+              "type": "CardHeader",
+              "emoji": "🚫",
+              "title": "Prohibited Strategies",
+              "right": { "type": "ValueBadge", "label": "4 RULES", "style": "amber" }
+            },
+            {
+              "id": "prohibitions_list",
+              "type": "List",
+              "items": [
+                {
+                  "type": "ProhibitionRow",
+                  "icon": "🎲",
+                  "title": "Martingale",
+                  "subtitle": "Doubling lot sizes after a loss",
+                  "badge": "BANNED"
+                },
+                {
+                  "type": "ProhibitionRow",
+                  "icon": "⚡",
+                  "title": "HFT",
+                  "subtitle": "Ultra-fast automated trades in seconds",
+                  "badge": "BANNED"
+                },
+                {
+                  "type": "ProhibitionRow",
+                  "icon": "🔗",
+                  "title": "Cross-Account Hedging",
+                  "subtitle": "Offsetting trades across multiple accounts",
+                  "badge": "BANNED"
+                },
+                {
+                  "type": "ProhibitionRow",
+                  "icon": "🔄",
+                  "title": "Arbitrage",
+                  "subtitle": "Exploiting latency between broker feeds",
+                  "badge": "BANNED"
+                }
+              ],
+              "dividers": true
+            },
+            { "type": "AlertButton", "label": "🔔 Enable Style Violation Alert" }
+          ]
+        },
+
+        {
+          "id": "consistency_card",
+          "type": "GlassCard",
+          "left_accent": { "width": 3, "color": "#F5A524" },
+          "children": [
+            {
+              "type": "CardHeader",
+              "emoji": "📊",
+              "title": "Consistency Rules",
+              "right": { "type": "ValueBadge", "label": "TRACKED", "style": "amber" }
+            },
+            {
+              "id": "bar_chart_visual",
+              "type": "MiniBarChart",
+              "description": "7 bars of varying heights. Bars 1,3,5: moderate height, green. Bar 4: very tall spike, amber (the all-in trade). Bars 6,7: tiny, red (small trades after spike). Label below: 'Inconsistent pattern detected'.",
+              "height": 60
+            },
+            {
+              "type": "List",
+              "items": [
+                {
+                  "type": "RuleRow",
+                  "icon": "🎯",
+                  "label": "Consistency Score",
+                  "value_badge": { "label": "70%", "style": "amber" },
+                  "sub_text": "All-in bets followed by tiny trades can trigger a penalty"
+                },
+                {
+                  "type": "RuleRow",
+                  "icon": "⏱️",
+                  "label": "Min Trade Duration",
+                  "value_badge": { "label": "2 MIN", "style": "green" },
+                  "sub_text": "All trades must stay open for the minimum required time"
+                },
+                {
+                  "type": "RuleRow",
+                  "icon": "📰",
+                  "label": "News Trading",
+                  "value_badge": { "label": "RESTRICTED", "style": "amber" },
+                  "sub_text": "High-impact events: CPI, NFP — no trading allowed"
+                }
+              ],
+              "dividers": true
+            },
+            { "type": "AlertButton", "label": "🔔 Enable Consistency Alert" }
+          ]
+        },
+
+        {
+          "id": "safe_risk_plan_section",
+          "type": "Section",
+          "children": [
+            {
+              "type": "SectionLabelRow",
+              "left": { "dot": "#00E87A", "label": "SAFE RISK PLAN" },
+              "right": { "type": "ValueBadge", "label": "✅ Calculated", "style": "green" }
+            },
+            {
+              "id": "metric_cards_row",
+              "type": "Row",
+              "gap": 10,
+              "children": [
+                {
+                  "type": "MetricMiniCard",
+                  "label": "RISK / TRADE",
+                  "value": "1%",
+                  "sub": "$1,000 max loss"
+                },
+                {
+                  "type": "MetricMiniCard",
+                  "label": "MAX TRADES",
+                  "value": "5",
+                  "sub": "Before daily limit"
+                },
+                {
+                  "type": "MetricMiniCard",
+                  "label": "RISK : REWARD",
+                  "value": "1:2",
+                  "sub": "Expected return"
+                }
+              ]
+            },
+            {
+              "id": "drawdown_explanation",
+              "type": "GlassCard",
+              "left_accent": { "width": 3, "color": "#F5A524" },
+              "margin_top": 10,
+              "children": [
+                {
+                  "type": "Row",
+                  "align": "center",
+                  "gap": 8,
+                  "children": [
+                    { "type": "Text", "value": "🔐", "size": 20 },
+                    { "type": "Text", "value": "Drawdown Explained", "font": "card_title" }
+                  ]
+                },
+                {
+                  "type": "Text",
+                  "value": "Static: Your account must NEVER fall below $90,000.00, regardless of how much profit you have made.",
+                  "font": "body",
+                  "color": "text.secondary",
+                  "margin_top": 10
+                },
+                {
+                  "type": "ValueBadge",
+                  "label": "Floor: $90,000",
+                  "style": "amber",
+                  "margin_top": 10,
+                  "align_self": "flex-start"
+                }
+              ]
+            }
+          ]
+        },
+
+        {
+          "id": "trade_calculator_card",
+          "type": "GlassCard",
+          "box_shadow_override": "0 0 0 1px rgba(0,232,122,0.20), 0 8px 32px rgba(0,0,0,0.35)",
+          "children": [
+            {
+              "type": "CardHeader",
+              "emoji": "📈",
+              "title": "Trade Calculator",
+              "right": null
+            },
+            {
+              "id": "lot_size_ring",
+              "type": "GlowRing",
+              "diameter": 96,
+              "gradient_stroke": "#00E87A",
+              "align": "center",
+              "margin_vertical": 20,
+              "center_content": {
+                "label": "SAFE LOT SIZE",
+                "label_font": "label_caps",
+                "label_color": "text.muted",
+                "value": "5.0",
+                "value_font": "lot_size_ring",
+                "value_color": "#00E87A",
+                "unit": "LOTS",
+                "unit_font": "label_caps",
+                "unit_color": "text.muted"
+              }
+            },
+            {
+              "type": "Text",
+              "value": "Safe size for a single position. If you open 5 positions, use 1 lot each to stay within your safe zone.",
+              "font": "body",
+              "color": "text.secondary",
+              "align": "center",
+              "margin_bottom": 16
+            },
+            {
+              "id": "lot_info_row",
+              "type": "Row",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "InfoBox",
+                  "label": "Single Position",
+                  "value": "5.0 lots",
+                  "background": "rgba(0,232,122,0.06)",
+                  "border": "1px solid rgba(0,232,122,0.15)",
+                  "border_radius": 10,
+                  "flex": 1
+                },
+                {
+                  "type": "InfoBox",
+                  "label": "5 Positions",
+                  "value": "1.0 lots each",
+                  "background": "rgba(0,232,122,0.06)",
+                  "border": "1px solid rgba(0,232,122,0.15)",
+                  "border_radius": 10,
+                  "flex": 1
+                }
+              ]
+            }
+          ]
+        },
+
+        {
+          "id": "safety_rules_card",
+          "type": "GlassCard",
+          "children": [
+            {
+              "type": "CardHeader",
+              "emoji": "🚫",
+              "title": "Safety Rules",
+              "right": null
+            },
+            {
+              "id": "daily_protection_group",
+              "type": "RuleGroup",
+              "label": "DAILY PROTECTION",
+              "accent_color": "danger_red",
+              "background": "rgba(255,71,87,0.05)",
+              "items": [
+                { "icon": "🛑", "text": "Stop after 5 losing trades" },
+                { "icon": "🛑", "text": "Never risk more than $1,000 per trade" },
+                { "icon": "🛑", "text": "Take a break after 3 consecutive losses" },
+                { "icon": "🛑", "text": "Check equity before every trade" }
+              ]
+            },
+            { "type": "Divider" },
+            {
+              "id": "account_protection_group",
+              "type": "RuleGroup",
+              "label": "ACCOUNT PROTECTION",
+              "accent_color": "primary_mint",
+              "background": "rgba(0,232,122,0.05)",
+              "items": [
+                { "icon": "✅", "text": "Monitor equity, not just account balance" },
+                { "icon": "✅", "text": "Never let equity breach $90,000.00" },
+                { "icon": "✅", "text": "Close all trades before news events" },
+                { "icon": "✅", "text": "Scale down lot sizes after consecutive losses" }
+              ]
+            }
+          ]
+        },
+
+        {
+          "id": "tips_card",
+          "type": "GlassCard",
+          "children": [
+            {
+              "type": "CardHeader",
+              "emoji": "🎯",
+              "title": "Tips for Passing Challenge",
+              "right": null
+            },
+            {
+              "id": "smart_scaling_group",
+              "type": "RuleGroup",
+              "label": "SMART SCALING",
+              "accent_color": "primary_mint",
+              "background": "rgba(0,232,122,0.05)",
+              "items": [
+                { "icon": "▶", "icon_color": "#00E87A", "text": "Win 3 trades → increase risk to 1.5%" },
+                { "icon": "▶", "icon_color": "#00E87A", "text": "Lose 2 trades → reduce risk to 0.5%" },
+                { "icon": "▶", "icon_color": "#00E87A", "text": "At 50% of target → be more selective with entries" }
+              ]
+            },
+            { "type": "Divider" },
+            {
+              "id": "mistakes_group",
+              "type": "RuleGroup",
+              "label": "COMMON MISTAKES",
+              "accent_color": "secondary_amber",
+              "background": "rgba(245,165,36,0.05)",
+              "items": [
+                { "icon": "⚠", "icon_color": "#F5A524", "text": "Revenge trading after a losing streak" },
+                { "icon": "⚠", "icon_color": "#F5A524", "text": "Forgetting overnight swap costs" },
+                { "icon": "⚠", "icon_color": "#F5A524", "text": "Not tracking trailing drawdown updates" },
+                { "icon": "⚠", "icon_color": "#F5A524", "text": "Trading during high-impact news events" }
+              ]
+            }
+          ]
+        },
+
+        {
+          "id": "bottom_spacer",
+          "type": "Spacer",
+          "height": 80
+        }
+      ]
+    }
+  },
+
+  "interaction_states": {
+    "toggle_form_mode": {
+      "trigger": "tap tab_form",
+      "show": ["form_card"],
+      "hide": ["ai_card"]
+    },
+    "toggle_ai_mode": {
+      "trigger": "tap tab_ai",
+      "show": ["ai_card"],
+      "hide": ["form_card"]
+    },
+    "analyse_loading": {
+      "trigger": "tap analyse_button",
+      "button_state": "loading",
+      "duration_estimate_ms": 2000,
+      "on_complete": "navigate to FirmGuardian_Results"
+    },
+    "alert_button_enabled": {
+      "trigger": "tap AlertButton",
+      "state": "active",
+      "style": "AlertButton.active_state",
+      "persist": true
+    }
+  },
+
+  "export_notes": {
+    "for_google_stitch": "Use firm_guardian_stitch_prompt.txt as your primary text prompt. Reference this JSON for component specs and token values during implementation.",
+    "for_figma": "Import this JSON as a data file. Create components matching the component_library definitions. Apply design_tokens as Figma Variables.",
+    "illustration_style": "Reference image 2 (dark background, vibrant cartoon character, bold outlines, warm colors). All card mini-illustrations should match this style.",
+    "artboard_variants": [
+      "FG_Input_FormMode — Input screen with Fill Form active",
+      "FG_Input_AIMode — Input screen with AI Analysis active",
+      "FG_Results_Full — Full results scroll (all cards visible)",
+      "FG_Results_RiskPlan — Zoomed on Safe Risk Plan section"
+    ]
+  }
+}

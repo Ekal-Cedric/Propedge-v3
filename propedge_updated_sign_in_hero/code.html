@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PropEdge | Welcome</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..900&amp;family=Manrope:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#e7e7f1",
+                        "surface-bright": "#faf8ff",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f0f0fa",
+                        "outline": "#75777a",
+                        "on-secondary-fixed-variant": "#6f3900",
+                        "surface": "#faf8ff",
+                        "primary-container": "#1e2022",
+                        "surface-container-highest": "#e2e2ec",
+                        "secondary-fixed": "#ffdcc4",
+                        "on-background": "#191b22",
+                        "surface-variant": "#e2e2ec",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#c6c6c9",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f3f3fd",
+                        "inverse-primary": "#c6c6c9",
+                        "on-primary-fixed-variant": "#454749",
+                        "tertiary": "#000b04",
+                        "on-surface": "#191b22",
+                        "background": "#faf8ff",
+                        "surface-tint": "#5d5e61",
+                        "on-secondary-fixed": "#2f1500",
+                        "on-secondary-container": "#613100",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#e2e2e5",
+                        "on-tertiary-container": "#009b61",
+                        "secondary": "#914c00",
+                        "on-tertiary-fixed-variant": "#005231",
+                        "on-primary-container": "#86878a",
+                        "surface-container": "#ededf7",
+                        "inverse-surface": "#2e3038",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#3be194",
+                        "surface-dim": "#d9d9e3",
+                        "on-surface-variant": "#44474a",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#ffb77f",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#002111",
+                        "tertiary-container": "#002614",
+                        "tertiary-fixed": "#60feae",
+                        "secondary-container": "#ff8a00",
+                        "outline-variant": "#c5c6ca",
+                        "primary": "#06080a",
+                        "on-primary-fixed": "#1a1c1e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "40px": "40px"
+                    },
+                    "spacing": {
+                        "section-gap": "32px",
+                        "screen-edge": "40px",
+                        "container-padding": "24px",
+                        "stack-gap": "16px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "title-md": ["Manrope"],
+                        "headline-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "title-md": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0px 12px 24px rgba(0,0,0,0.04), inset 0px 1px 0px rgba(255,255,255,0.5);
+        }
+        .spring-physics {
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.2s ease;
+        }
+        .spring-physics:active {
+            transform: scale(0.96);
+        }
+        .bg-mesh {
+            background-color: #faf8ff;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(255, 138, 0, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(0, 155, 97, 0.05) 0px, transparent 50%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-mesh min-h-screen flex items-center justify-center font-body-md text-on-surface overflow-x-hidden">
+<!-- Main Container -->
+<main class="relative w-full max-w-[430px] min-h-[844px] flex flex-col items-center justify-between px-screen-edge py-12">
+<!-- Background Elements (Floating Glass Orbs) -->
+<div class="absolute -z-10 top-20 -left-10 w-40 h-40 bg-secondary/10 blur-[60px] rounded-full"></div>
+<div class="absolute -z-10 bottom-40 -right-10 w-60 h-60 bg-tertiary-fixed-dim/10 blur-[80px] rounded-full"></div>
+<!-- Top App Bar (Suppressing per instruction for transactional, but mimicking minimal close) -->
+<div class="w-full flex justify-end items-center mb-8">
+<button aria-label="Close" class="w-10 h-10 flex items-center justify-center rounded-full glass-card text-on-surface spring-physics">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Hero Content -->
+<div class="w-full flex flex-col items-center text-center space-y-stack-gap">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight px-4">
+                Welcome! Let's get to it.
+            </h1>
+<!-- Central Illustration -->
+<div class="relative w-full flex items-center justify-center py-4 h-[400px]">
+<img alt="PropEdge Fox Hero illustration" class="w-full h-full object-contain z-10 max-h-full" data-alt="A cheerful 3D fox character wearing a pilot jacket, riding a stylized black and green rocket with a trail of white and green exhaust clouds, set against a transparent background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSkpNDvCH_Ze9aRlriKPxAydiyX0w6SM_WIX2p1lz4Sz8TX5gJfwmHlowlj0Le2wxAMUR8J9VjSDu1zj-HAI-i8g7kwH_NjQ_8o4jd054dk5KyhN4LTmY-gTNcZkabOYwK5tr_2NSnO4ZTOl9RQ9eumYL6C01S2NoTXXYPsSyHVgH05Lei0mVRT_FHmrILzaMxvw4rVKIbqqXtPI3167Oq1fZ5rrufgAOu9352PGDznXCoa5Fr3l-Mf43eV8_K1hk7859zh3Ei39k"/>
+</div>
+</div>
+<!-- Action Section -->
+<div class="w-full flex flex-col space-y-4 pb-8">
+<!-- Email Action (Primary Intent but using outline for hierarchy) -->
+<button class="w-full h-[56px] flex items-center justify-center rounded-full glass-card border-primary/10 font-title-md text-title-md text-primary spring-physics hover:bg-surface-container-high">
+                Continue with email address
+            </button>
+<div class="flex items-center space-x-4 py-2">
+<div class="h-[1px] flex-1 bg-outline-variant/30"></div>
+<span class="font-label-sm text-label-sm text-outline">OR</span>
+<div class="h-[1px] flex-1 bg-outline-variant/30"></div>
+</div>
+<!-- Social Logins -->
+<div class="space-y-3">
+<button class="w-full h-[56px] flex items-center px-8 rounded-full bg-primary text-on-primary font-title-md text-title-md spring-physics">
+<span class="w-6 h-6 flex items-center justify-center mr-4">
+<svg class="w-5 h-5 fill-current" viewbox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"></path></svg>
+</span>
+<span class="flex-1 text-center pr-10">Continue with Apple</span>
+</button>
+<button class="w-full h-[56px] flex items-center px-8 rounded-full glass-card border-outline-variant/30 text-on-surface font-title-md text-title-md spring-physics">
+<span class="w-6 h-6 flex items-center justify-center mr-4">
+<svg class="w-5 h-5" viewbox="0 0 488 512"><path d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z" fill="currentColor"></path></svg>
+</span>
+<span class="flex-1 text-center pr-10">Continue with Google</span>
+</button>
+<button class="w-full h-[56px] flex items-center px-8 rounded-full glass-card border-outline-variant/30 text-on-surface font-title-md text-title-md spring-physics">
+<span class="w-6 h-6 flex items-center justify-center mr-4">
+<svg class="w-5 h-5 fill-[#1877F2]" viewbox="0 0 512 512"><path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.75l-11 71.69h-57.75V501C413.31 482.38 504 379.78 504 256z"></path></svg>
+</span>
+<span class="flex-1 text-center pr-10">Continue with Facebook</span>
+</button>
+</div>
+<!-- Footer Link -->
+<div class="pt-8 flex justify-center">
+<a class="font-title-md text-title-md text-primary underline underline-offset-8 decoration-outline-variant hover:decoration-secondary transition-all" href="#">
+                    Find my account
+                </a>
+</div>
+</div>
+</main>
+<!-- Bottom Decorative "Edge" Shell (Simulating Hardware Feel) -->
+<div class="fixed bottom-0 left-0 w-full h-[40px] bg-background border-t border-surface-container shadow-[0_-12px_24px_rgba(0,0,0,0.02)] flex justify-center items-start pt-3 md:hidden">
+<div class="w-32 h-1 bg-outline-variant/20 rounded-full"></div>
+</div>
+<script>
+        // Simple micro-interaction for illustration floating
+        const img = document.querySelector('img');
+        if (img) {
+            window.addEventListener('mousemove', (e) => {
+                const x = (window.innerWidth / 2 - e.pageX) / 40;
+                const y = (window.innerHeight / 2 - e.pageY) / 40;
+                img.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        }
+
+        // Add visual feedback to glass cards on touch
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('touchstart', () => {
+                card.style.backgroundColor = 'rgba(231, 231, 241, 0.95)';
+            });
+            card.addEventListener('touchend', () => {
+                card.style.backgroundColor = 'rgba(255, 255, 255, 0.85)';
+            });
+        });
+    </script>
+</body></html>
