@@ -1,69 +1,201 @@
-# PropEdge Glassmorphic UI (Flutter)
+# Trading Discipline & Emotional Intelligence Platform
 
-High-fidelity Flutter port of the **PropEdge Glassmorphic UI Redesign** Stitch project, using the Luminous Ether design system (Manrope + JetBrains Mono, glassmorphism, spring-scale interactions).
+A comprehensive trading management application designed to help traders develop discipline, manage emotions, and make better trading decisions through data-driven insights and behavioral feedback.
 
-## Prerequisites
+## 🎯 Overview
 
-- [Flutter SDK](https://docs.flutter.dev/get-started/install) 3.x+
-- Optional: Google Stitch API access for re-downloading screen PNGs/HTML
+This platform addresses one of the biggest challenges in trading: emotional decision-making. By combining real-time performance analytics, personalized risk management, and behavioral pattern detection, the app helps traders stay disciplined and consistent.
 
-## Screen flow (Stitch order)
+## ✨ Key Features
 
-1. **Sign In Hero** → `/sign-in`
-2. **Home Dashboard** → Tab Home
-3. **Analytics (Insights)** → Tab Analytics
-4. **Trade Journal** → Tab Journal
-5. **Entry Detail** → Tap session card in Journal
-6. **Settings** → Home app bar or `/settings`
-7. **Risk Guardian Setup** → Tab Security
-8. **Risk Guardian Results** → `/risk-results` (from Run Analysis)
-9. **Connect MT5** → Center FAB or `/connect-mt5`
-10. **Daily Drawdown** → `/drawdown` (Risk Check pill on Home)
-11. **Weekly Performance** → `/weekly` (link in Settings)
+### 1. **Emotional Management System**
+- Designed to improve decision-making during financial transactions
+- Helps manage emotions that come with handling trades
+- Provides real-time support for better trading psychology
 
-## Quick start
+### 2. **Risk Management with Accountability**
+- Create personalized risk management plans
+- Automatic background notifications to keep you accountable
+- Ensures traders follow their plans consistently
+- **Primary focus**: Improve trader discipline through structured risk protocols
 
-From this folder:
+### 3. **Performance Tracking Dashboard**
+- Automatically syncs with your MT5 account
+- Pulls real-time data including:
+  - Entry points
+  - Profit/loss values
+  - Stop-loss levels
+  - Take-profit levels
+  - Other underlying market data
+- Displays performance stats in a single, powerful dashboard
+- Track your progress at a glance
 
-```powershell
-flutter create . --project-name propedge_glassmorphic_ui
-flutter pub get
-flutter run
+### 4. **Educational Resources**
+- Dedicated education tab with curated articles
+- Topics covered:
+  - Emotional management for traders
+  - Behavioral discipline strategies
+  - Risk management principles
+- Helps traders gain the edge they need to succeed
+
+### 5. **Advanced Journaling System**
+- Multi-format trade journaling
+- Supported input methods:
+  - Text entries
+  - Audio transcription
+  - Media uploads
+  - Audio recordings
+- End-of-day reminder notifications
+- Encourages consistent reflection on every trade
+- Build a personal trading knowledge base
+
+### 6. **Pattern Recognition & Detection**
+- Automatically identifies common trading patterns including:
+  - **Overtrading**: Excessive number of trades
+  - **Revenge Trading**: Emotionally-driven recovery attempts
+  - **Entry/Exit Issues**: Suboptimal stop-loss and take-profit placement
+- Uses MT5-Python library sync algorithm for real-time detection
+- Observes each trade's behavior to surface unconscious habits
+- Helps traders implement corrective adjustments
+
+## 🚀 Getting Started
+
+### Prerequisites
+- MetaTrader 5 (MT5) account
+- Active trading activity
+- Mobile device or desktop browser
+
+### Installation
+1. Download the app from [your app store/website]
+2. Log in with your credentials
+3. Connect your MT5 account
+4. Set up your risk management plan
+5. Start tracking your trades
+
+### Quick Setup
+```
+1. Link your MT5 account
+2. Define your risk parameters
+3. Enable notifications
+4. Complete your first trade journal entry
+5. Review performance dashboard
 ```
 
-> If `flutter create` warns about existing files, confirm overwrite only for platform folders (`android/`, `ios/`, `web/`) — keep `lib/` as-is.
+## 📊 How It Works
 
-## App structure
-
-| Stitch screen | Flutter route / tab |
-|---|---|
-| Updated Sign In Hero | `/sign-in` (initial) |
-| Polished Home Dashboard | Tab: Home |
-| Seamless Analytics | Tab: Analytics |
-| Seamless Trade Journal | Tab: Journal |
-| Risk Guardian Setup | Tab: Security |
-| Connect MT5 Account | Center FAB (modal) |
-| Seamless Settings | `/settings` |
-| Daily Drawdown Analysis | `/drawdown` |
-| Weekly Performance | `/weekly` |
-| Risk Guardian Results | `/risk-results` |
-
-## Design tokens
-
-- Light theme: `lib/theme/colors.dart`, `luminous_ether/DESIGN.md`
-- Risk Guardian dark glass: `lib/theme/risk_guardian_colors.dart`, `firm_guardian_ui_spec.json`
-
-## Re-download Stitch assets
-
-HTML exports are already in this repo. To fetch hosted PNG screenshots via the Stitch API:
-
-```powershell
-$env:STITCH_API_KEY = "your-key"
-.\scripts\download_stitch_assets.ps1
+### Data Flow
+```
+MT5 Account → App Sync → Data Processing → Dashboard & Analytics
 ```
 
-Or use `curl -L` once you have a signed download URL from `screen.getImage()` (Stitch SDK / MCP).
+### The Trader's Journey
+1. **Make a Trade** → MT5 automatically captures data
+2. **Track Performance** → Dashboard updates with metrics
+3. **Journal Reflection** → Record your thoughts and emotions
+4. **Pattern Analysis** → System detects behavioral patterns
+5. **Learn & Improve** → Adjust strategy based on insights
+6. **Stay Accountable** → Notifications keep you on track
 
-## Incremental UI workflow
+## 🛠️ Technical Architecture
 
-Build one view layer at a time in Cursor — e.g. only `HomeDashboardScreen`, then `AnalyticsScreen` — to avoid cross-screen regressions. Reference the matching `*/code.html` Stitch export when refining a single screen.
+### Core Components
+- **MT5 Integration**: Real-time data synchronization
+- **Data Processing Engine**: Compiles trade metrics and patterns
+- **Pattern Recognition Algorithm**: Uses MT5-Python library for behavioral analysis
+- **Notification System**: Background alerts and reminders
+- **Analytics Dashboard**: Visualizes performance data
+
+## 📱 Features in Detail
+
+### Dashboard
+View all your trading metrics in one place:
+- Win/loss ratio
+- Average trade duration
+- Profit factor
+- Trading patterns detected
+- Recent performance trends
+
+### Journaling
+Reflect on your trades with flexibility:
+- Quick text notes
+- Audio transcriptions (great for hands-free entry)
+- Image/screenshot uploads (for chart analysis)
+- Audio recordings (capture your thoughts)
+- Auto-reminders so you never miss a day
+
+### Risk Management
+Stay disciplined with your plan:
+- Custom risk per trade settings
+- Automatic compliance checking
+- Real-time notifications when approaching limits
+- Historical tracking of adherence
+
+### Education Hub
+Continuously improve your skills:
+- Articles on trading psychology
+- Guides on emotional regulation
+- Risk management best practices
+- Updated regularly with new content
+
+## 🎓 Why This App?
+
+- **Psychology-Focused**: Addresses the emotional side of trading
+- **Data-Driven**: All recommendations backed by your actual trade data
+- **Accountability Built-In**: Automated reminders keep you consistent
+- **Comprehensive**: One app for tracking, learning, and improving
+- **Easy Integration**: Works seamlessly with MT5
+
+## 🔄 Updates & Improvements
+
+The system continuously improves through:
+- Pattern detection learning from your trades
+- Regular education content updates
+- Feature enhancements based on user feedback
+- Performance algorithm optimizations
+
+## ⚙️ System Requirements
+
+- **MT5 Account**: Active and connected
+- **Internet Connection**: Required for sync and notifications
+- **Device**: iOS, Android, or Web browser
+- **Minimum**: Basic technical knowledge of trading
+
+## 🤝 Support & Feedback
+
+- Report bugs and issues via [cedrickekal@gmai.com]
+- Feature requests: [your feedback form]
+- Email support: [cedrickekal@gmail.com]
+
+
+## 📋 Roadmap
+
+Future planned features:
+- Advanced AI pattern recognition
+- Social trading insights
+- Custom alert thresholds
+- Mobile app offline mode
+- Automated strategy backtesting
+- Integration with additional platforms
+
+## ⚖️ Disclaimer
+
+This app is designed to help improve trading discipline and decision-making. It does not guarantee profits and should not be considered financial advice. Always trade responsibly and within your risk tolerance.
+
+## 📄 License
+
+MIT
+
+## 👨‍💻 Author
+
+[Cedrick Kay]
+
+## 🙏 Acknowledgments
+
+Built for traders, by traders who understand the psychological challenges of the markets.
+
+---
+
+**Last Updated**: 
+**Version**: 3.0.0
+
+
